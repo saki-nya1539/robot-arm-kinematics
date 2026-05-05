@@ -24,7 +24,7 @@
 - **SciPy**（逆運動学の数値最適化 `scipy.optimize.minimize`）
 - **Matplotlib**（3D可視化）
 - **pytest**（ユニットテスト）
-- **GitHub Actions**（CIでテスト自動実行：実装していれば記載）
+- **GitHub Actions**（CIでテスト自動実行）
 
 ---
 
