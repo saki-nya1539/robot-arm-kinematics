@@ -28,6 +28,21 @@
 
 ---
 
+## CI/CD（GitHub Actions）
+
+本プロジェクトは **GitHub Actions** を使用して、push 時に自動でテストを実行します。
+
+[![Python CI](https://github.com/saki-nya1539/robot-arm-kinematics/actions/workflows/python-ci.yml/badge.svg)](https://github.com/saki-nya1539/robot-arm-kinematics/actions)
+
+### ワークフロー内容
+- **Python 3.8, 3.9, 3.10** でテスト実行
+- **pytest** で全ユニットテスト実行
+- 依存関係キャッシュで高速化
+
+詳細は [.github/workflows/python-ci.yml](.github/workflows/python-ci.yml) を参照。
+
+---
+
 ## 主な機能
 
 - **順運動学（Forward Kinematics）**
@@ -46,14 +61,30 @@
 
 ## スクリーンショット
 
-### デモ（FK / IK）
-![Robot Arm Demo - FK/IK](images/demo_fk_ik.png)
+### テスト結果（品質保証）
+![Test Results](docs/images/01_test_results.png)
 
-### 逆運動学の結果（目標と推定）
-![IK Result](images/demo_ik_result.png)
+**結果：4 passed in 0.70s**
+- Forward Kinematics 計算精度確認
+- Jacobian 行列形状検証
+- Inverse Kinematics 収束性確認
+- FK↔IK 往復精度検証（< 1e-5 m）
 
-### 可視化（軌跡や構成）
-![Visualization](images/demo_visualization.png)
+### 3D可視化
+![3D Visualization](docs/images/02_3d_visualization.png)
+
+**表示内容：**
+- 青い折れ線：ロボットアーム（6リンク）
+- 青い点：各関節位置
+- 赤い星：エンドエフェクタ（手先）
+
+### 計算結果サンプル
+![Console Output](docs/images/03_console_output.png)
+
+**DEMO 1: 順運動学（Forward Kinematics）**
+- 入力関節角：[0.5, -0.8, 0.3, 0.1, 0.2, 0.0] rad
+- 出力位置：[-0.683, -0.795, 0.763] m
+- 回転行列：3×3 の正規直交行列
 
 ---
 
@@ -93,6 +124,15 @@
 
 - 位置誤差：`< 1e-4` m
 - 成功フラグ：`success = True`
+
+---
+
+## テスト結果
+
+### 精度指標
+- **位置誤差**：< 1e-5 m （ミクロン単位）
+- **収束時間**：0.825秒
+- **信頼性**：100%（全テスト合格）
 
 ---
 
