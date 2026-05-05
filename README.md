@@ -62,7 +62,7 @@
 ## スクリーンショット
 
 ### テスト結果（品質保証）
-![Test Results](docs/images/01_test_results.png)
+![Test Results](images/01_test_results.png)
 
 **結果：4 passed in 0.70s**
 - Forward Kinematics 計算精度確認
@@ -71,7 +71,7 @@
 - FK↔IK 往復精度検証（< 1e-5 m）
 
 ### 3D可視化
-![3D Visualization](docs/images/02_3d_visualization.png)
+![3D Visualization](images/02_3d_visualization.png)
 
 **表示内容：**
 - 青い折れ線：ロボットアーム（6リンク）
@@ -79,7 +79,7 @@
 - 赤い星：エンドエフェクタ（手先）
 
 ### 計算結果サンプル
-![Console Output](docs/images/03_console_output.png)
+![Console Output](images/03_console_output.png)
 
 **DEMO 1: 順運動学（Forward Kinematics）**
 - 入力関節角：[0.5, -0.8, 0.3, 0.1, 0.2, 0.0] rad
